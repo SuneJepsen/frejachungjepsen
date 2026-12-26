@@ -130,6 +130,53 @@
             order: 2;
           }
         }
+
+        [data-partner-grid] {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          align-items: center;
+          gap: 40px 32px;
+        }
+
+        [data-partner-item] {
+          flex: 0 0 calc(50% - 16px);
+          min-width: 0;
+          height: 84px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        [data-partner-item] a {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+
+        [data-partner-item] img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+
+        @media (min-width:640px) {
+          [data-partner-grid] {
+            gap: 56px 64px;
+          }
+
+          [data-partner-item] {
+            flex-basis: calc(33.333% - 43px);
+            height: 96px;
+          }
+        }
+
+        @media (min-width:1000px) {
+          [data-partner-item] {
+            flex-basis: calc(25% - 48px);
+          }
+        }
       </style>
     </helmet>
 
@@ -147,6 +194,7 @@
           <a href="#goals" style="color:oklch(0.2 0.012 60);">Goals</a>
           <a href="#follow" style="color:oklch(0.2 0.012 60);">Follow</a>
           <a href="gallery.html" style="color:oklch(0.2 0.012 60);">Gallery</a>
+          <a href="#partners" style="color:oklch(0.2 0.012 60);">Partners</a>
           <a href="#sponsor" style="color:oklch(0.2 0.012 60);">Sponsor</a>
           <a href="#contact"
             style="display:inline-flex;padding:10px 20px;background:oklch(0.58 0.13 42);color:oklch(0.98 0.01 70);border-radius:3px;font-weight:600;">Contact</a>
@@ -167,6 +215,7 @@
           <a href="#goals" onclick="{{ toggleMenu }}" style="color:oklch(0.2 0.012 60);">Goals</a>
           <a href="#follow" onclick="{{ toggleMenu }}" style="color:oklch(0.2 0.012 60);">Follow</a>
           <a href="gallery.html" style="color:oklch(0.2 0.012 60);">Gallery</a>
+          <a href="#partners" onclick="{{ toggleMenu }}" style="color:oklch(0.2 0.012 60);">Partners</a>
           <a href="#sponsor" onclick="{{ toggleMenu }}" style="color:oklch(0.2 0.012 60);">Sponsor</a>
           <a href="#contact" onclick="{{ toggleMenu }}" style="color:oklch(0.58 0.13 42);">Contact</a>
         </div>
@@ -398,6 +447,39 @@
         </div>
       </div>
 
+      <!-- PARTNERS -->
+      <div id="partners" style="background:oklch(0.935 0.022 75);padding:100px 40px;">
+       <div style="max-width:1100px;margin:0 auto;">
+        <div style="max-width:700px;margin:0 auto 64px;text-align:center;">
+          <div
+            style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:oklch(0.58 0.13 42);margin-bottom:14px;">
+            Our Partners</div>
+          <h2 style="font-family:'Lora',serif;font-weight:600;font-size:34px;margin:0 0 24px;">Proudly Supported By</h2>
+          <p style="font-size:16px;line-height:1.75;color:oklch(0.3 0.012 60);margin:0 0 16px;">I am grateful to the
+            companies and partners who believe in my journey and support my ambitions.</p>
+          <p style="font-size:16px;line-height:1.75;color:oklch(0.3 0.012 60);margin:0;">Their support helps me pursue
+            my goals, develop as an athlete and represent Denmark at international competitions.</p>
+        </div>
+        <div data-partner-grid="1" role="list" aria-label="Partners">
+          <sc-for list="{{ sponsors }}" as="s" hint-placeholder-count="2">
+            <div data-partner-item="1" role="listitem">
+              <sc-if value="{{ s.url }}" hint-placeholder-val="{{ true }}">
+                <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ s.name }}">
+                  <img src="{{ s.logo }}" alt="{{ s.alt }}" title="{{ s.name }}" loading="lazy">
+                </a>
+              </sc-if>
+              <sc-if value="{{ !s.url }}" hint-placeholder-val="{{ false }}">
+                <img src="{{ s.logo }}" alt="{{ s.alt }}" title="{{ s.name }}" loading="lazy">
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <p
+          style="font-family:'Lora',serif;font-style:italic;font-size:19px;color:oklch(0.2 0.012 60);text-align:center;margin:64px 0 0;">
+          Thank you for being part of my journey.</p>
+       </div>
+      </div>
+
       <!-- SPONSORSHIP -->
       <div id="sponsor" style="padding:100px 40px;max-width:1280px;margin:0 auto;">
         <div style="max-width:800px;margin:0 auto 56px;text-align:center;">
@@ -525,6 +607,22 @@ class Component extends DCLogic {
     { title: "MODELLING & CONTENT", text: "Opportunities for photography, modelling and content creation for your company's website and social media channels." }
   ];
 
+  // Add a new partner by inserting another object here. "url" is optional: with it the logo links out, without it the logo is shown plain.
+  sponsors = [
+    {
+      name: "Fjernvarme Fyn",
+      logo: "assets/sponsors/fjernvarme-fyn.svg",
+      alt: "Fjernvarme Fyn logo",
+      url: "https://www.fjernvarmefyn.dk/"
+    },
+    {
+      name: "Det Fynske Bilhus",
+      logo: "assets/sponsors/det-fynske-bilhus.png",
+      alt: "Det Fynske Bilhus logo",
+      url: "https://detfynskebilhus.dk/"
+    }
+  ];
+
   renderVals() {
     const ctaFocus = this.props.ctaFocus ?? "sponsor";
     const navPosition = this.props.navPosition ?? "sticky";
@@ -536,6 +634,7 @@ class Component extends DCLogic {
       navPositionValue: navPosition === "sticky" ? "sticky" : "static",
       milestones: this.milestones,
       perks: this.perks,
+      sponsors: this.sponsors,
       followBtnStyle: ctaFocus === "sponsor" ? outline : filled,
       sponsorBtnStyle: ctaFocus === "sponsor" ? filled : outline,
       placeholderBoxStyle: "background:repeating-linear-gradient(45deg,oklch(0.93 0.03 45),oklch(0.93 0.03 45) 12px,oklch(0.955 0.012 70) 12px,oklch(0.955 0.012 70) 24px);border:1px solid oklch(0.88 0.012 60);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-family:monospace;font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:oklch(0.45 0.01 60);width:100%;"
